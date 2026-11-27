@@ -23,6 +23,8 @@ button { cursor: pointer; }
 .profile { margin-top: 8px; height: 56px; border-radius: 8px; background: #162238; display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 9px; padding: 8px 10px; color: white; }
 .avatar { width: 34px; height: 34px; border-radius: 50%; background: #d5e2ff; color: #315db0; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
 .profile strong, .profile small { display: block; }
+.profile-details { min-width: 0; overflow: hidden; }
+.profile-details strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .profile strong { font-size: 12px; }.profile small { font-size: 10px; color: #8793a7; margin-top: 2px; }
 main { width: calc(100% - 236px); margin-left: 236px; }
 .topbar { height: 72px; position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); border-bottom: 1px solid #e8ebf1; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; backdrop-filter: blur(10px); }
