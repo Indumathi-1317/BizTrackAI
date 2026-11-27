@@ -13,7 +13,7 @@ type Entry = { id: number; type: 'sale' | 'expense'; amount: number; note: strin
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() => sessionStorage.getItem('biztrack_signed_in') === 'true')
-  const [email, setEmail] = useState(() => sessionStorage.getItem('biztrack_user_email') || '')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [rememberMe, setRememberMe] = useState(true)
@@ -103,7 +103,6 @@ function App() {
 
   const signIn = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    sessionStorage.setItem('biztrack_user_email', email.trim())
     if (rememberMe) sessionStorage.setItem('biztrack_signed_in', 'true')
     setIsAuthenticated(true)
   }
@@ -160,7 +159,7 @@ function App() {
         </nav>
         <div className="sidebar-footer">
           <button className="help"><HelpCircle size={18} /><span>Help & support</span></button>
-          <div className="profile" title={email}><div className="avatar">{(email.split('@')[0].slice(0, 2) || 'U').toUpperCase()}</div><div className="profile-details"><strong>{email || 'Business owner'}</strong><small>Signed-in account</small></div><MoreHorizontal size={18} /></div>
+          <div className="profile"><div className="avatar">AM</div><div><strong>Alex Morgan</strong><small>Business owner</small></div><MoreHorizontal size={18} /></div>
         </div>
       </aside>
 
