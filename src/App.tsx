@@ -4,12 +4,19 @@ import {
   Users, Settings, HelpCircle, Upload, Database, Search, TrendingUp,
   TrendingDown, MoreHorizontal, Send, Sparkles, CalendarDays,
   Menu, X, CheckCircle2, BarChart3, PlusCircle, MessageCircle, Camera, FileSpreadsheet, Trash2,
+  Eye, EyeOff, LockKeyhole, Mail, ArrowRight,
 } from 'lucide-react'
 import './App.css'
+import './Login.css'
 
 type Entry = { id: number; type: 'sale' | 'expense'; amount: number; note: string; date: string }
 
 function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(() => sessionStorage.getItem('biztrack_signed_in') === 'true')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [rememberMe, setRememberMe] = useState(true)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [modal, setModal] = useState<'upload' | 'sql' | 'quick' | 'receipt' | 'templates' | null>(null)
   const [chat, setChat] = useState('')
@@ -92,6 +99,46 @@ function App() {
     if (!entries.length) return
     setEntries([])
     showToast('All entries deleted')
+  }
+
+  const signIn = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (rememberMe) sessionStorage.setItem('biztrack_signed_in', 'true')
+    setIsAuthenticated(true)
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <main className="login-page">
+        <section className="login-brand-panel">
+          <a className="login-brand" href="#home"><span className="login-brand-mark"><BarChart3 size={21} /></span>BizTrack<span>AI</span></a>
+          <div className="login-message">
+            <p className="login-kicker">DAILY BUSINESS TRACKING</p>
+            <h1>Know where your business stands.</h1>
+            <p>Keep sales and expenses together. Clear insights start with the records you already have.</p>
+          </div>
+          <div className="login-footnote"><span className="login-status-dot" />A simpler way to keep track, one day at a time.</div>
+        </section>
+        <section className="login-form-panel">
+          <div className="login-form-wrap">
+            <div className="login-mobile-brand"><span className="login-brand-mark"><BarChart3 size={21} /></span>BizTrack<span>AI</span></div>
+            <p className="login-kicker">WELCOME BACK</p>
+            <h2>Sign in to your account</h2>
+            <p className="login-subtitle">Enter your details to open your business dashboard.</p>
+            <form className="login-form" onSubmit={signIn}>
+              <label htmlFor="login-email">Email address</label>
+              <div className="login-input-wrap"><Mail size={17} /><input id="login-email" type="email" autoComplete="email" placeholder="you@business.com" value={email} onChange={event => setEmail(event.target.value)} required /></div>
+              <div className="login-password-label"><label htmlFor="login-password">Password</label><button type="button" className="login-link" onClick={() => showToast('Password reset needs an account service')}>Forgot password?</button></div>
+              <div className="login-input-wrap"><LockKeyhole size={17} /><input id="login-password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" placeholder="Enter your password" value={password} onChange={event => setPassword(event.target.value)} required minLength={4} /><button type="button" className="password-toggle" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(value => !value)}>{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>
+              <label className="remember-row"><input type="checkbox" checked={rememberMe} onChange={event => setRememberMe(event.target.checked)} />Keep me signed in on this tab</label>
+              <button className="login-submit" type="submit">Sign in <ArrowRight size={17} /></button>
+            </form>
+            <p className="login-disclaimer">Preview sign-in only. Secure accounts and password recovery require a connected authentication backend.</p>
+          </div>
+        </section>
+        {toast && <div className="toast"><CheckCircle2 size={17} />{toast}</div>}
+      </main>
+    )
   }
 
   return (
