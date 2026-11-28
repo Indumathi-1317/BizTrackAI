@@ -14,6 +14,7 @@ type Entry = { id: number; type: 'sale' | 'expense'; amount: number; note: strin
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(() => sessionStorage.getItem('biztrack_signed_in') === 'true')
   const [email, setEmail] = useState('')
+  const [userName, setUserName] = useState(() => sessionStorage.getItem('biztrack_user_name') || 'Alex Morgan')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [rememberMe, setRememberMe] = useState(true)
@@ -103,9 +104,24 @@ function App() {
 
   const signIn = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    const namePart = email.split('@')[0].replace(/[._-]+/g, ' ').trim()
+    const signedInName = namePart
+      ? namePart.split(/\s+/).map(part => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase()).join(' ')
+      : 'Alex Morgan'
+    setUserName(signedInName)
+    sessionStorage.setItem('biztrack_user_name', signedInName)
+    sessionStorage.setItem('biztrack_user_email', email)
     if (rememberMe) sessionStorage.setItem('biztrack_signed_in', 'true')
     setIsAuthenticated(true)
   }
+
+  const firstName = userName.split(/\s+/)[0] || 'User'
+  const initials = userName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(part => part.charAt(0).toUpperCase())
+    .join('')
 
   if (!isAuthenticated) {
     return (
@@ -159,7 +175,7 @@ function App() {
         </nav>
         <div className="sidebar-footer">
           <button className="help"><HelpCircle size={18} /><span>Help & support</span></button>
-          <div className="profile"><div className="avatar">AM</div><div><strong>Alex Morgan</strong><small>Business owner</small></div><MoreHorizontal size={18} /></div>
+          <div className="profile"><div className="avatar">{initials}</div><div><strong>{userName}</strong><small>Business owner</small></div><MoreHorizontal size={18} /></div>
         </div>
       </aside>
 
@@ -172,7 +188,7 @@ function App() {
 
         <div className="content" id="overview">
           <section className="page-heading">
-            <div><p className="eyebrow">OVERVIEW</p><h1>Good morning, Alex</h1><p>Here’s what’s happening with your business today.</p></div>
+            <div><p className="eyebrow">OVERVIEW</p><h1>Good morning, {firstName}</h1><p>Here’s what’s happening with your business today.</p></div>
             <div className="heading-actions"><button className="secondary-button" onClick={() => setModal('receipt')}><Camera size={16} />Scan bill</button><button className="primary-button" onClick={() => setModal('quick')}><PlusCircle size={16} />Add entry</button></div>
           </section>
 
