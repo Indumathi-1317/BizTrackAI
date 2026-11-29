@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  Bell, ChevronDown, Download, LayoutDashboard, Package, ShoppingCart,
+  Bell, ChevronDown, Download, LayoutDashboard, ShoppingCart,
   Users, Settings, HelpCircle, Upload, Database, Search, TrendingUp,
   TrendingDown, MoreHorizontal, Send, Sparkles, CalendarDays,
   Menu, X, CheckCircle2, BarChart3, PlusCircle, MessageCircle, Camera, FileSpreadsheet, Trash2,
@@ -166,7 +166,6 @@ function App() {
           <p className="nav-label">WORKSPACE</p>
           <a className="nav-item active" href="#overview"><LayoutDashboard size={18} />Overview</a>
           <a className="nav-item" href="#sales"><ShoppingCart size={18} />Sales</a>
-          <a className="nav-item" href="#products"><Package size={18} />Products</a>
           <a className="nav-item" href="#customers"><Users size={18} />Customers</a>
           <p className="nav-label">MANAGE</p>
           <button className="nav-item" onClick={() => setModal('upload')}><Upload size={18} />Import data</button>
@@ -226,15 +225,6 @@ function App() {
               <form className="chat-input" onSubmit={e => { e.preventDefault(); askAI() }}><input value={chat} onChange={e => setChat(e.target.value)} placeholder="Ask a question about your data..." /><button aria-label="Send"><Send size={16} /></button></form>
             </article>
 
-            <article className="panel products-panel" id="products">
-              <div className="panel-head"><div><h2>Top products</h2><p>Ranked by revenue</p></div></div>
-              <div className="chat-empty"><Package size={24} /><p>{entries.length ? 'Product names were not provided. Import product sales to see rankings.' : 'Add sales with product names to build this list.'}</p></div>
-            </article>
-
-            <article className="panel stock-panel">
-              <div className="panel-head"><div><h2>Low stock alerts</h2><p>Needs stock data</p></div></div>
-              <div className="chat-empty"><Package size={24} /><p>No stock information has been provided yet.</p></div>
-            </article>
           </section>
 
           <section className="report-strip">
