@@ -10,10 +10,10 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+/built-*
+/index.html
 *.local
-.pages
-/src/index.html
-/src/built-*
+/.pages/
 
 # Editor directories and files
 .vscode/*

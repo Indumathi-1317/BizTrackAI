@@ -30,6 +30,6 @@ npm run build
 npm run preview
 ```
 
-The build output is written directly into `src` alongside the source files. GitHub Pages deploys only the generated files.
+Application code, styles, images, and generated production files are kept in the repository root. The build restores `index.html` from `index.template.html` before running. GitHub Pages stages and deploys only the generated site files.
 
 This project saves quick-entry records locally in the browser and does not require demo data.

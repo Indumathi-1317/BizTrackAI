@@ -4,10 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node prepare-html.mjs",
     "dev": "vite",
+    "prebuild": "node prepare-html.mjs",
     "build": "tsc -b && vite build",
+    "postbuild": "node publish-build.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview --outDir ."
   },
   "dependencies": {
     "lucide-react": "^1.81.0",

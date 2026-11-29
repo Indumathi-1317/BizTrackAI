@@ -5,11 +5,10 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: '/BizTrackAI/',
   plugins: [react()],
-  publicDir: false,
   build: {
-    outDir: 'src',
+    outDir: '.pages',
     assetsDir: '',
-    emptyOutDir: false,
+    emptyOutDir: true,
     rollupOptions: {
       output: {
         entryFileNames: 'built-app.js',

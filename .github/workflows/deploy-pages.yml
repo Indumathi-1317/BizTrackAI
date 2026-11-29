@@ -34,7 +34,7 @@ jobs:
       - name: Prepare Pages artifact
         run: |
           mkdir -p .pages
-          cp src/index.html src/built-* src/favicon.svg src/icons.svg .pages/
+          cp index.html built-* .pages/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
