@@ -30,4 +30,6 @@ npm run build
 npm run preview
 ```
 
+The build output is written directly into `src` alongside the source files. GitHub Pages deploys only the generated files.
+
 This project saves quick-entry records locally in the browser and does not require demo data.

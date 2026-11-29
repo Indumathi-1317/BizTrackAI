@@ -31,10 +31,14 @@ jobs:
         run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p .pages
+          cp src/index.html src/built-* src/favicon.svg src/icons.svg .pages/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: .pages
 
   deploy:
     environment:
