@@ -6,8 +6,11 @@ A polished, responsive Vite React dashboard for small business owners to underst
 
 - Revenue, expenses, net profit, and order KPI cards
 - Monthly revenue and profit visualization
-- Top-product performance table
-- Low-stock alerts and purchase-order actions
+- Product inventory with selling prices, on-hand quantities, and reorder levels
+- Product editing and deletion controls
+- Itemized printable bills with automatic stock deductions
+- Restock order drafts when inventory reaches its reorder level; confirm placement before marking them ordered
+- Restock confirmation includes the supplier total amount and automatically records it as an expense
 - Interactive AI insight chat with suggested questions
 - Excel/CSV upload interface
 - SQL connection setup interface
@@ -32,4 +35,4 @@ npm run preview
 
 Application code, styles, images, and generated production files are kept in the repository root. The build restores `index.html` from `index.template.html` before running. GitHub Pages stages and deploys only the generated site files.
 
-This project saves quick-entry records locally in the browser and does not require demo data.
+Products, bills, expenses, and restock drafts are saved locally in the browser. Supplier orders are not sent automatically; mark a draft as ordered after placing it with the supplier.
