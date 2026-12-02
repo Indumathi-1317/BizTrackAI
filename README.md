@@ -35,4 +35,8 @@ npm run preview
 
 Application code, styles, images, and generated production files are kept in the repository root. The build restores `index.html` from `index.template.html` before running. GitHub Pages stages and deploys only the generated site files.
 
+## GitHub Pages deployment
+
+In the repository settings, open **Pages** and set the build and deployment source to **GitHub Actions**. Each push to `main` then builds and deploys the site through the `Deploy BizTrack AI to GitHub Pages` workflow.
+
 Products, bills, expenses, and restock drafts are saved locally in the browser. Supplier orders are not sent automatically; mark a draft as ordered after placing it with the supplier.
