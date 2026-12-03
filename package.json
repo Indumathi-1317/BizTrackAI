@@ -8,6 +8,7 @@
     "dev": "vite",
     "prebuild": "node prepare-html.mjs",
     "build": "tsc -b && vite build",
+    "build:vercel": "npm run prebuild && tsc -b && vite build --base=/ --outDir=dist",
     "postbuild": "node publish-build.mjs",
     "lint": "eslint .",
     "preview": "vite preview --outDir ."

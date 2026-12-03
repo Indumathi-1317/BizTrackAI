@@ -39,4 +39,8 @@ Application code, styles, images, and generated production files are kept in the
 
 In the repository settings, open **Pages** and set the build and deployment source to **GitHub Actions**. Each push to `main` then builds and deploys the site through the `Deploy BizTrack AI to GitHub Pages` workflow.
 
+## Vercel deployment
+
+Import this GitHub repository in Vercel. The included `vercel.json` builds a production site into `dist`, with automatic deployments for pushes to the connected branch.
+
 Products, bills, expenses, and restock drafts are saved locally in the browser. Supplier orders are not sent automatically; mark a draft as ordered after placing it with the supplier.
